@@ -1,6 +1,7 @@
 {%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/vue/vue.vue.twig' -%}
 
 {%- block vue_require -%}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button-menu') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/tree') -}}
 {%- endblock -%}
@@ -17,16 +18,10 @@
                     @select="onScopeSelect"
             ></button-menu>
             <div class="toolbar--group">
-                <button class="toolbar--action" type="button" title="New file" @click="onAction('new')">
-                    {{ icon('ph:bold/plus') }}
-                </button>
+                <ds-button icon-only icon="ph:bold/plus" label="New file" @click="onAction('new')"></ds-button>
                 <span class="toolbar--separator"></span>
-                <button class="toolbar--action" type="button" title="Select opened file" @click="onAction('locate')">
-                    {{ icon('ph:bold/crosshair-simple') }}
-                </button>
-                <button class="toolbar--action" type="button" title="Collapse all" @click="onAction('collapse')">
-                    {{ icon('ph:bold/arrows-in-simple') }}
-                </button>
+                <ds-button icon-only icon="ph:bold/crosshair-simple" label="Select opened file" @click="onAction('locate')"></ds-button>
+                <ds-button icon-only icon="ph:bold/arrows-in-simple" label="Collapse all" @click="onAction('collapse')"></ds-button>
                 <button-menu
                         icon="ph:bold/dots-three-vertical"
                         :items="[

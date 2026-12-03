@@ -61,16 +61,10 @@
             <div class="zone zone--narrow toolbar toolbar--shaded toolbar--compact">
                 {{ button_menu(null, '@page::explorer.scope.project' | trans, scopes, { class: 'button--flat' }) }}
                 <div class="toolbar--group">
-                    <button class="toolbar--action" type="button" title="{{ '@page::explorer.action.new' | trans }}">
-                        {{ icon('ph:bold/plus') }}
-                    </button>
+                    {{ button('ph:bold/plus', '@page::explorer.action.new' | trans, { icon_only: true }) }}
                     <span class="toolbar--separator"></span>
-                    <button class="toolbar--action" type="button" title="{{ '@page::explorer.action.locate' | trans }}">
-                        {{ icon('ph:bold/crosshair-simple') }}
-                    </button>
-                    <button class="toolbar--action" type="button" title="{{ '@page::explorer.action.collapse' | trans }}">
-                        {{ icon('ph:bold/arrows-in-simple') }}
-                    </button>
+                    {{ button('ph:bold/crosshair-simple', '@page::explorer.action.locate' | trans, { icon_only: true }) }}
+                    {{ button('ph:bold/arrows-in-simple', '@page::explorer.action.collapse' | trans, { icon_only: true }) }}
                     {{ button_menu('ph:bold/dots-three-vertical', null, options_items, {
                         class: 'button--flat',
                         menu_align: 'right'

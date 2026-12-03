@@ -1,4 +1,5 @@
 <script>
+import DsButton from '@wexample/symfony-design-system/components/button/button.vue';
 import ButtonMenu from '@wexample/symfony-design-system/components/button-menu/button-menu.vue';
 import Tree from '@wexample/symfony-design-system/components/tree/tree.vue';
 
@@ -11,6 +12,7 @@ export default {
 
   components: {
     ButtonMenu,
+    DsButton,
     Tree
   },
 
