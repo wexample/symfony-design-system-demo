@@ -145,6 +145,7 @@ en:
       name: Name
   action:
     open: Open
+    edit: Edit
   sorting:
     name: Name
     city: City
@@ -295,6 +296,7 @@ ar:
       name: الاسم
   action:
     open: فتح
+    edit: تعديل
   sorting:
     name: الاسم
     city: المدينة
@@ -445,6 +447,7 @@ bn:
       name: নাম
   action:
     open: খুলুন
+    edit: সম্পাদনা
   sorting:
     name: নাম
     city: শহর
@@ -595,6 +598,7 @@ de:
       name: Name
   action:
     open: Öffnen
+    edit: Bearbeiten
   sorting:
     name: Name
     city: Stadt
@@ -745,6 +749,7 @@ es:
       name: Nombre
   action:
     open: Abrir
+    edit: Editar
   sorting:
     name: Nombre
     city: Ciudad
@@ -895,6 +900,7 @@ fa:
       name: نام
   action:
     open: 'باز کردن'
+    edit: ویرایش
   sorting:
     name: نام
     city: شهر
@@ -1045,6 +1051,7 @@ fi:
       name: Nimi
   action:
     open: Avaa
+    edit: Muokkaa
   sorting:
     name: Nimi
     city: Kaupunki
@@ -1195,6 +1202,7 @@ fr:
       name: Nom
   action:
     open: Ouvrir
+    edit: Modifier
   sorting:
     name: Nom
     city: Ville
@@ -1345,6 +1353,7 @@ he:
       name: שם
   action:
     open: פתח
+    edit: ערוך
   sorting:
     name: שם
     city: עיר
@@ -1495,6 +1504,7 @@ hi:
       name: नाम
   action:
     open: खोलें
+    edit: संपादित करें
   sorting:
     name: नाम
     city: शहर
@@ -1645,6 +1655,7 @@ id:
       name: Nama
   action:
     open: Buka
+    edit: Ubah
   sorting:
     name: Nama
     city: Kota
@@ -1795,6 +1806,7 @@ it:
       name: Nome
   action:
     open: Apri
+    edit: Modifica
   sorting:
     name: Nome
     city: Città
@@ -1945,6 +1957,7 @@ ja:
       name: 名前
   action:
     open: 開く
+    edit: 編集
   sorting:
     name: 名前
     city: 市
@@ -2095,6 +2108,7 @@ ko:
       name: 이름
   action:
     open: 열기
+    edit: 편집
   sorting:
     name: 이름
     city: 도시
@@ -2245,6 +2259,7 @@ nl:
       name: Naam
   action:
     open: Openen
+    edit: Bewerken
   sorting:
     name: Naam
     city: Stad
@@ -2395,6 +2410,7 @@ pl:
       name: Nazwa
   action:
     open: Otwórz
+    edit: Edytuj
   sorting:
     name: Nazwa
     city: Miasto
@@ -2545,6 +2561,7 @@ pt_BR:
       name: Nome
   action:
     open: Abrir
+    edit: Editar
   sorting:
     name: Nome
     city: Cidade
@@ -2695,6 +2712,7 @@ ru:
       name: Имя
   action:
     open: Открыть
+    edit: Изменить
   sorting:
     name: Имя
     city: Город
@@ -2845,6 +2863,7 @@ th:
       name: ชื่อ
   action:
     open: เปิด
+    edit: แก้ไข
   sorting:
     name: ชื่อ
     city: เมือง
@@ -2995,6 +3014,7 @@ tr:
       name: Ad
   action:
     open: Aç
+    edit: Düzenle
   sorting:
     name: İsim
     city: Şehir
@@ -3145,6 +3165,7 @@ ur:
       name: نام
   action:
     open: کھولیں
+    edit: ترمیم
   sorting:
     name: نام
     city: شہر
@@ -3295,6 +3316,7 @@ vi:
       name: Tên
   action:
     open: Mở
+    edit: Sửa
   sorting:
     name: Tên
     city: 'Thành phố'
@@ -3445,6 +3467,7 @@ zh:
       name: 名称
   action:
     open: 打开
+    edit: 编辑
   sorting:
     name: 名称
     city: 城市
