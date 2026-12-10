@@ -41,7 +41,7 @@
         {{ gallery.field(render_pass, 'date-input', { id: 'demo_date', name: 'date', label: '@page::field.date' | trans }) }}
         {{ gallery.field(render_pass, 'time-input', { id: 'demo_time', name: 'time', label: '@page::field.time' | trans }) }}
         {{ gallery.field(render_pass, 'datetime-input', { id: 'demo_datetime', name: 'datetime', label: '@page::field.datetime' | trans }) }}
-        {{ gallery.field(render_pass, 'select-input', { id: 'demo_select', name: 'select', label: '@page::field.select' | trans, choices: select_options, selected: 'one' }) }}
+        {{ gallery.field(render_pass, 'select-input', { id: 'demo_select', name: 'select', label: '@page::field.select' | trans, choices: select_options, value: 'one' }) }}
         {{ gallery.field(render_pass, 'radio-input', { id: 'demo_radio', name: 'radio', label: '@page::field.radio' | trans, choices: select_options, value: 'one' }) }}
         {{ gallery.field(render_pass, 'switch-input', { id: 'demo_switch', name: 'switch', label: '@page::field.switch' | trans }) }}
         {{ gallery.field(render_pass, 'file-input', { id: 'demo_file', name: 'file', label: '@page::field.file' | trans }) }}
