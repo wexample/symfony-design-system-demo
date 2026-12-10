@@ -3,3 +3,85 @@
 @use '@wexample/symfony-design-system/css/shapes/cluster';
 @use '@wexample/symfony-design-system/css/shapes/form';
 @use '@wexample/symfony-design-system/css/shapes/stack';
+
+// The stage of the gestures: the two targets side by side, a slot under each,
+// the piece in one of them.
+.demo-agent--stage {
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-6);
+}
+
+.demo-agent--column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.demo-agent--slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 7rem;
+  height: 2.75rem;
+  border: 1px dashed var(--border-color-strong);
+  border-radius: var(--radius-2);
+}
+
+.demo-agent--piece {
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-default);
+  border-radius: var(--radius-1);
+  background: var(--surface-head);
+  user-select: none;
+}
+
+// Carried by the hand: out of the page's flow, under it, lifted.
+.demo-agent--piece--carried {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: calc(var(--z-tooltip, 1100) + 2);
+  box-shadow: var(--shadow-float);
+}
+
+// The bench: room before its button for the hand that never moves.
+.demo-agent--bench {
+  padding-inline-start: 4rem;
+}
+
+// The settings: their groups side by side, as many as the width holds.
+.demo-agent--settings .pointer-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--space-1) var(--space-5);
+}
+
+.demo-agent--settings .pointer-controls h3 {
+  grid-column: 1 / -1;
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-1);
+  color: var(--text-color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.demo-agent--settings .pointer-controls--toggle {
+  grid-column: 1 / -1;
+}
+
+.demo-agent--settings .pointer-controls--slider {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.demo-agent--settings .pointer-controls--slider > span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.demo-agent--settings .pointer-controls--slider output {
+  font-variant-numeric: tabular-nums;
+}

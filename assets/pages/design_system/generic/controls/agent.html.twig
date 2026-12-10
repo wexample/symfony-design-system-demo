@@ -1,9 +1,11 @@
 {%- extends '@WexampleSymfonyDesignSystemDemoBundle/pages/design_system/generic/controls/layout/layout-controls.html.twig' -%}
 
 {#- A bench for what the user sees of an agent at work in the page: its
-    presence over the window, what it points at, what it presses, what it
-    types. The scenarios drive the page's own agent tools (AgentToolsService),
-    no agent behind them: what is seen is what an agent's turn shows. -#}
+    presence over the window, its hand — going to what it acts on, pressing,
+    dragging, showing what it talks about —, and the settings its motion is
+    tuned with. The scenarios drive the page's own agent tools
+    (AgentToolsService, its hand drawn by @wexample/js-pointer), no agent
+    behind them: what is seen is what an agent's turn shows. -#}
 {%- block page_body -%}
     <p class="lead">{{ '@page::intro' | trans }}</p>
 
@@ -31,4 +33,54 @@
             <input class="form--input" type="text" data-demo-agent-field data-demo-agent-wander-target data-typed="{{ '@page::typed' | trans }}">
         </label>
     </div>
+
+    {#- Every gesture of the hand, one button each: on the two targets, the
+        piece between its two slots, the paragraph. -#}
+    <h2>{{ '@page::section.gestures.title' | trans }}</h2>
+    <p>{{ '@page::section.gestures.description' | trans }}</p>
+    <div class="block block--padded stack--vertical">
+        <p class="demo-agent--text" data-demo-agent-text>{{ '@page::gestures.text_before' | trans }} <span data-demo-agent-phrase>{{ '@page::gestures.phrase' | trans }}</span> {{ '@page::gestures.text_after' | trans }}</p>
+        <div class="demo-agent--stage">
+            <div class="demo-agent--column">
+                {{ button('ph:bold/target', 'A', { 'data-demo-agent-a': '' }) }}
+                <div class="demo-agent--slot" data-demo-agent-slot><span class="demo-agent--piece" data-demo-agent-piece>{{ '@page::gestures.piece' | trans }}</span></div>
+            </div>
+            <div class="demo-agent--column">
+                {{ button('ph:bold/target', 'B', { 'data-demo-agent-b': '' }) }}
+                <div class="demo-agent--slot" data-demo-agent-slot></div>
+            </div>
+        </div>
+        <div class="cluster" data-demo-agent-gestures>
+            {{ button('ph:bold/cursor-click', '@page::gesture.click' | trans, { 'data-demo-agent-gesture': 'click', 'data-label': '@page::gesture_label.click' | trans }) }}
+            {{ button('ph:bold/mouse-right-click', '@page::gesture.right' | trans, { 'data-demo-agent-gesture': 'right', 'data-label': '@page::gesture_label.right' | trans }) }}
+            {{ button('ph:bold/cursor-click', '@page::gesture.double' | trans, { 'data-demo-agent-gesture': 'double', 'data-label': '@page::gesture_label.double' | trans }) }}
+            {{ button('ph:bold/hand-grabbing', '@page::gesture.drag' | trans, { 'data-demo-agent-gesture': 'drag', 'data-label': '@page::gesture_label.drag' | trans }) }}
+            {{ button('ph:bold/circle-dashed', '@page::gesture.circle' | trans, { 'data-demo-agent-gesture': 'circle', 'data-label': '@page::gesture_label.circle' | trans }) }}
+            {{ button('ph:bold/text-underline', '@page::gesture.underline' | trans, { 'data-demo-agent-gesture': 'underline', 'data-label': '@page::gesture_label.underline' | trans }) }}
+            {{ button('ph:bold/bounding-box', '@page::gesture.frame' | trans, { 'data-demo-agent-gesture': 'frame', 'data-label': '@page::gesture_label.frame' | trans }) }}
+        </div>
+    </div>
+
+    {#- A hand that does not move, pressed and released with the button beside
+        it — left or right —: the press tuned by eye. -#}
+    <h2>{{ '@page::section.press.title' | trans }}</h2>
+    <p>{{ '@page::section.press.description' | trans }}</p>
+    <div class="block block--padded demo-agent--bench">
+        {{ button('ph:bold/hand-pointing', '@page::press.button' | trans, { 'data-demo-agent-bench': '' }) }}
+    </div>
+
+    {#- A dot following the mouse, as the library draws it in place of the
+        cursor, or to watch it. -#}
+    <h2>{{ '@page::section.follow.title' | trans }}</h2>
+    <p>{{ '@page::section.follow.description' | trans }}</p>
+    <div class="block block--padded cluster">
+        <label class="cluster"><input type="checkbox" data-demo-agent-follow> {{ '@page::follow.toggle' | trans }}</label>
+        <label class="cluster"><input type="checkbox" data-demo-agent-pointing checked> {{ '@page::follow.pointing' | trans }}</label>
+    </div>
+
+    {#- Every setting of the hand's motion and look, changed live: the agent's
+        hand, the bench and the follower share them. -#}
+    <h2>{{ '@page::section.settings.title' | trans }}</h2>
+    <p>{{ '@page::section.settings.description' | trans }}</p>
+    <div class="block block--padded demo-agent--settings" data-demo-agent-settings></div>
 {%- endblock -%}

@@ -1,3 +1,5 @@
+import Pointer from '@wexample/js-pointer/Common/Pointer';
+import PointerControls from '@wexample/js-pointer/Common/PointerControls';
 import Page from '@wexample/symfony-loader/js/Class/Page';
 import { EVENT_AGENT_STOP } from '@wexample/symfony-loader/js/Services/AgentToolsService';
 import { rippleAgentPress } from '@wexample/symfony-design-system/js/Helper/RippleHelper';
@@ -12,9 +14,34 @@ const KEY_MS = 70;
 
 // A bench for an agent at work: its presence held by hand, or a turn played
 // on the targets — pointing, pressing, typing —, stopped by the presence's
-// Stop as a real turn is.
+// Stop as a real turn is; every gesture of its hand, one button each; a hand
+// pressed with a button beside it, a dot following the mouse, and the
+// settings all of them share, changed live.
 export default class extends Page {
   private stopped: boolean = false;
+
+  // What the page drew of its own, gone with it.
+  private benchPointer: Pointer | null = null;
+
+  private follower: Pointer | null = null;
+
+  private controls: PointerControls | null = null;
+
+  private readonly mouse = { x: 0, y: 0 };
+
+  private readonly onPointerMove = (event: PointerEvent): void => {
+    this.mouse.x = event.clientX;
+    this.mouse.y = event.clientY;
+  };
+
+  public async exit(): Promise<void> {
+    this.benchPointer?.destroy();
+    this.follower?.destroy();
+    this.controls?.destroy();
+    window.removeEventListener('pointermove', this.onPointerMove);
+
+    await super.exit();
+  }
 
   async pageReady() {
     const agentTools = this.app.services.agentTools;
@@ -47,6 +74,145 @@ export default class extends Page {
 
     this.el.querySelector('[data-demo-agent-turn]')?.addEventListener('click', () => void this.playTurn(status));
     this.el.querySelector('[data-demo-agent-wander]')?.addEventListener('click', () => void this.wander());
+
+    this.el.querySelectorAll<HTMLElement>('[data-demo-agent-gesture]').forEach((button) => {
+      button.addEventListener('click', () => void this.gesture(button.dataset.demoAgentGesture ?? '', button.dataset.label ?? null));
+    });
+
+    this.readyBench();
+    this.readyFollower();
+
+    const settings = this.el.querySelector<HTMLElement>('[data-demo-agent-settings]');
+
+    if (settings) {
+      this.controls = new PointerControls(agentTools.cursor.settings, settings);
+    }
+  }
+
+  // An agent's act: the presence held while it lasts, none once the user
+  // stopped the agent.
+  private async act(run: () => Promise<void>): Promise<void> {
+    const agentTools = this.app.services.agentTools!;
+    const hold = `demo:gesture:${Math.random()}`;
+
+    this.stopped = false;
+    agentTools.resume();
+    agentTools.presence.hold(hold);
+
+    try {
+      await run();
+    } finally {
+      agentTools.presence.release(hold);
+    }
+  }
+
+  // One gesture of the hand, on the stage: a click — left, right, double —
+  // on B, the piece dragged to the other slot, A encircled, the phrase
+  // underlined, the paragraph framed.
+  private async gesture(kind: string, label: string | null): Promise<void> {
+    const cursor = this.app.services.agentTools!.cursor;
+    const a = this.el.querySelector<HTMLElement>('[data-demo-agent-a]')!;
+    const b = this.el.querySelector<HTMLElement>('[data-demo-agent-b]')!;
+
+    await this.act(async () => {
+      switch (kind) {
+        case 'click':
+        case 'right':
+        case 'double':
+          await cursor.moveTo(b, { label });
+
+          if (!this.stopped) {
+            await cursor.click({ button: kind === 'right' ? 'right' : 'left', count: kind === 'double' ? 2 : 1 });
+          }
+          break;
+        case 'drag':
+          await this.dragPiece(label);
+          break;
+        case 'circle':
+          await cursor.show('circle', a, { label });
+          break;
+        case 'underline':
+          await cursor.show('underline', this.el.querySelector('[data-demo-agent-phrase]')!, { label });
+          break;
+        case 'frame':
+          await cursor.show('frame', this.el.querySelector('[data-demo-agent-text]')!, { label });
+          break;
+      }
+    });
+  }
+
+  // The piece carried to the slot it is not in: lifted out of the page's
+  // flow while carried, following the hand, then put in its new slot.
+  private async dragPiece(label: string | null): Promise<void> {
+    const cursor = this.app.services.agentTools!.cursor;
+    const piece = this.el.querySelector<HTMLElement>('[data-demo-agent-piece]')!;
+    const slots = [...this.el.querySelectorAll<HTMLElement>('[data-demo-agent-slot]')];
+    const to = slots.find((slot) => !slot.contains(piece))!;
+    const lift = (at: { x: number; y: number }): void => {
+      piece.classList.add('demo-agent--piece--carried');
+      piece.style.translate = `${at.x - piece.offsetWidth / 2}px ${at.y - piece.offsetHeight / 2}px`;
+    };
+
+    await cursor.drag(piece, to, { label, carried: lift });
+
+    piece.classList.remove('demo-agent--piece--carried');
+    piece.style.translate = '';
+    to.appendChild(piece);
+  }
+
+  // The bench: a hand that never moves, in the bench's margin before its
+  // button, pressed while the button is — left or right —, released with it.
+  private readyBench(): void {
+    const button = this.el.querySelector<HTMLElement>('[data-demo-agent-bench]');
+
+    if (!button) {
+      return;
+    }
+
+    const pointer = this.benchPointer = new Pointer({ settings: this.app.services.agentTools!.cursor.settings, className: 'agent-cursor' });
+    pointer.anchor(() => {
+      const box = button.getBoundingClientRect();
+
+      return { x: box.left - 28, y: box.top + box.height / 2 };
+    });
+
+    button.addEventListener('pointerdown', (event) => pointer.press(event.button === 2 ? 'right' : 'left'));
+    button.addEventListener('contextmenu', (event) => event.preventDefault());
+
+    for (const type of ['pointerup', 'pointerleave', 'pointercancel']) {
+      button.addEventListener(type, () => pointer.release());
+    }
+  }
+
+  // A dot following the mouse, shown while its box is ticked; pointing
+  // unless told otherwise — a cursor does not float round where one aims.
+  private readyFollower(): void {
+    const toggle = this.el.querySelector<HTMLInputElement>('[data-demo-agent-follow]');
+    const pointing = this.el.querySelector<HTMLInputElement>('[data-demo-agent-pointing]');
+
+    if (!toggle || !pointing) {
+      return;
+    }
+
+    this.mouse.x = window.innerWidth / 2;
+    this.mouse.y = window.innerHeight / 2;
+    window.addEventListener('pointermove', this.onPointerMove);
+
+    toggle.addEventListener('change', () => {
+      if (toggle.checked) {
+        this.follower = new Pointer({ settings: this.app.services.agentTools!.cursor.settings, className: 'agent-cursor', pointing: pointing.checked });
+        this.follower.follow(() => this.mouse);
+      } else {
+        this.follower?.destroy();
+        this.follower = null;
+      }
+    });
+
+    pointing.addEventListener('change', () => {
+      if (this.follower) {
+        this.follower.pointing = pointing.checked;
+      }
+    });
   }
 
   // Points at the first button, presses it, types in the field: each step

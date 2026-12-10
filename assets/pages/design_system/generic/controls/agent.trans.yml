@@ -13,6 +13,18 @@ en:
     targets:
       title: What it acts on
       description: "A turn points at the first button, presses it, then types in the field — the agent's hand going to each before it acts, along a curve, at a hand's pace."
+    gestures:
+      title: Its gestures
+      description: "Every gesture of the hand, one button each: a click on B — left, right, double —, the piece dragged to the other slot, and what it does to show what it talks about: A encircled, a passage underlined, the paragraph framed, each stroke fading a few seconds later."
+    press:
+      title: Pressing
+      description: "A hand that never moves, pressed while the button beside it is — the left button or the right — and released with it: the press tuned by eye."
+    follow:
+      title: Following the mouse
+      description: "A dot following the mouse, as the hand's library draws one in place of the cursor or to watch it. Pointing, it never floats round where it stops."
+    settings:
+      title: Settings
+      description: "Every setting of the hand's motion and look, changed live — the agent's hand, the bench and the follower share them."
 
   action:
     turn: Play an agent's turn
@@ -36,6 +48,38 @@ en:
     press: Sending the message
     type: Typing the subject
 
+  gestures:
+    text_before: "The agent shows what it talks about: it encircles a zone,"
+    phrase: "underlines a precise passage"
+    text_after: "of a text, or frames a whole paragraph — like this one."
+    piece: Piece
+
+  gesture:
+    click: Click
+    right: Right click
+    double: Double click
+    drag: Drag the piece
+    circle: Encircle
+    underline: Underline
+    frame: Frame
+
+  gesture_label:
+    click: Clicks B
+    right: Right click on B
+    double: Double click on B
+    drag: Moves the piece
+    circle: Here, this button
+    underline: This passage
+    frame: This whole paragraph
+
+  press:
+    button: Press — left or right (hold)
+
+  follow:
+    toggle: A dot following the mouse
+    pointing: Pointing (never floats)
+
+
 fr:
   ~extends: "@WexampleSymfonyLoaderBundle.config.design_system.app.index"
 
@@ -51,6 +95,18 @@ fr:
     targets:
       title: Ce sur quoi il agit
       description: "Un tour montre le premier bouton, le presse, puis tape dans le champ — la main de l'agent va à chacun avant d'agir, en courbe, au rythme d'une main."
+    gestures:
+      title: Ses gestes
+      description: "Chaque geste de la main, un bouton chacun : un clic sur B — gauche, droit, double —, la pièce glissée vers l'autre emplacement, et ce qu'elle fait pour montrer ce dont parle l'agent : A entouré, un passage souligné, le paragraphe encadré, chaque trait s'effaçant quelques secondes plus tard."
+    press:
+      title: L'appui
+      description: "Une main qui ne bouge pas, appuyée tant que le bouton à côté l'est — clic gauche ou droit — et relâchée avec lui : l'appui réglé à l'œil."
+    follow:
+      title: Suivre la souris
+      description: "Un point qui suit la souris, comme la librairie de la main en dessine un à la place du curseur ou pour l'observer. En pointage, il ne flotte jamais autour de là où il s'arrête."
+    settings:
+      title: Réglages
+      description: "Chaque réglage du mouvement et de l'allure de la main, modifié en direct — la main de l'agent, le banc et le point qui suit la souris les partagent."
 
   action:
     turn: Jouer un tour d'agent
@@ -73,3 +129,34 @@ fr:
     point: Montre Envoyer
     press: Envoie le message
     type: Tape l'objet
+
+  gestures:
+    text_before: "L'agent montre ce dont il parle : il entoure une zone,"
+    phrase: "souligne un passage précis"
+    text_after: "d'un texte, ou encadre un paragraphe entier — comme celui-ci."
+    piece: Pièce
+
+  gesture:
+    click: Clic
+    right: Clic droit
+    double: Double-clic
+    drag: Glisser la pièce
+    circle: Entourer
+    underline: Souligner
+    frame: Encadrer
+
+  gesture_label:
+    click: Clique sur B
+    right: Clic droit sur B
+    double: Double-clic sur B
+    drag: Déplace la pièce
+    circle: Ici, ce bouton
+    underline: Ce passage
+    frame: Tout ce paragraphe
+
+  press:
+    button: Appuyer — gauche ou droit (maintenir)
+
+  follow:
+    toggle: Un point qui suit la souris
+    pointing: Pointage (ne flotte jamais)
