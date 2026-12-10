@@ -65,7 +65,8 @@
                     <span class="toolbar--separator"></span>
                     {{ button('ph:bold/crosshair-simple', '@page::explorer.action.locate' | trans, { icon_only: true }) }}
                     {{ button('ph:bold/arrows-in-simple', '@page::explorer.action.collapse' | trans, { icon_only: true }) }}
-                    {{ button_menu('ph:bold/dots-three-vertical', null, options_items, {
+                    {{ button_menu('ph:bold/dots-three-vertical', 'WexampleSymfonyDesignSystemBundle.common.system::frontend.menu.more' | trans, options_items, {
+                        icon_only: true,
                         class: 'button--flat',
                         menu_align: 'right'
                     }) }}

@@ -23,13 +23,10 @@
     <p>{{ '@page::section.breadcrumb.description' | trans }}</p>
 
     <h3>{{ '@page::breadcrumb.example.two_levels' | trans }}</h3>
-    {% include '@WexampleSymfonyDesignSystemBundle/components/breadcrumb/breadcrumb.html.twig' with {
-        items: [
-            { route: 'wexample_design_system_generic_layout_index', label: '@page::breadcrumb.item.layout' | trans },
-            { label: '@page::breadcrumb.item.current' | trans }
-        ],
-        options: { class: 'breadcrumb--page' }
-    } %}
+    {{ breadcrumb([
+        { route: 'wexample_design_system_generic_layout_index', label: '@page::breadcrumb.item.layout' | trans },
+        { label: '@page::breadcrumb.item.current' | trans }
+    ], { class: 'breadcrumb--page' }) }}
 
     <h3>{{ '@page::breadcrumb.example.vue' | trans }}</h3>
     <p>{{ '@page::section.breadcrumb.vue_description' | trans }}</p>
@@ -43,14 +40,11 @@
     }) }}
 
     <h3>{{ '@page::breadcrumb.example.three_levels' | trans }}</h3>
-    {% include '@WexampleSymfonyDesignSystemBundle/components/breadcrumb/breadcrumb.html.twig' with {
-        items: [
-            { route: 'wexample_design_system_generic_layout_index',  label: '@page::breadcrumb.item.home'    | trans },
-            { route: 'wexample_design_system_generic_layout_blocks', label: '@page::breadcrumb.item.section' | trans },
-            { label: '@page::breadcrumb.item.current' | trans }
-        ],
-        options: { class: 'breadcrumb--page' }
-    } %}
+    {{ breadcrumb([
+        { route: 'wexample_design_system_generic_layout_index',  label: '@page::breadcrumb.item.home'    | trans },
+        { route: 'wexample_design_system_generic_layout_blocks', label: '@page::breadcrumb.item.section' | trans },
+        { label: '@page::breadcrumb.item.current' | trans }
+    ], { class: 'breadcrumb--page' }) }}
 
     <h2>{{ '@page::section.tabs.title' | trans }}</h2>
 

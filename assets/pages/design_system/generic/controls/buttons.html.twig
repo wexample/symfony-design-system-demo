@@ -42,10 +42,10 @@
     <p>{{ '@page::section.bare.description' | trans }}</p>
     <div class="cluster">
         {%- set bare_marker = marker('dev', 'dev', { glyph: 'ph:bold/code' }) -%}
-        {{ button_menu(null, null, [
+        {{ button_menu(null, '@page::section.bare.title' | trans, [
             { icon: 'ph:bold/envelope-simple', label: '@page::bare.item_one' | trans, href: '#' },
             { icon: 'ph:bold/gear', label: '@page::bare.item_two' | trans, href: '#' },
-        ], { trigger: bare_marker, class: 'button--bare' }) }}
+        ], { trigger: bare_marker, icon_only: true, class: 'button--bare' }) }}
         {{ button('', '@page::bare.label' | trans, { class: 'button--bare' }) }}
     </div>
 

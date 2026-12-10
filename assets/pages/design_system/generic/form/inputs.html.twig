@@ -155,10 +155,10 @@
     {% set icon_sun %}{{ icon('ph:bold/sun') }}{% endset %}
     {% set icon_moon %}{{ icon('ph:bold/moon') }}{% endset %}
     <div class="block block--padded cluster">
-        {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/switch') }}
+        {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/switch', { label: '@page::switch.label_right' | trans }) }}
         {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/switch', { label: '@page::switch.label_right' }) }}
         {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/switch', { label: '@page::switch.label_left', label_position: 'left' }) }}
-        {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/switch', { off_inner: icon_moon, on_inner: icon_sun }) }}
+        {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/switch', { off_inner: icon_moon, on_inner: icon_sun, label: 'WexampleSymfonyDesignSystemBundle.components.color-scheme-switch.color-scheme-switch::label' | trans }) }}
         {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/switch', { off_inner: 'OFF', on_inner: 'ON', label: '@page::switch.label_right', checked: true }) }}
     </div>
 
@@ -190,6 +190,7 @@
             checked: true
         }) }}
         {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/switch', {
+            label: 'WexampleSymfonyDesignSystemBundle.components.color-scheme-switch.color-scheme-switch::label' | trans,
             offInner: icon_moon,
             onInner: icon_sun
         }) }}

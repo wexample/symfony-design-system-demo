@@ -59,7 +59,7 @@
     <div class="lead">{{ '@page::section.separators.description' | trans }}</div>
     <div class="block block--padded cluster">
         {{ button_menu('ph:bold/list', '@page::menu.grouped' | trans, grouped_items) }}
-        {{ button_menu('ph:bold/dots-three-vertical', null, grouped_items, { menu_align: 'right' }) }}
+        {{ button_menu('ph:bold/dots-three-vertical', 'WexampleSymfonyDesignSystemBundle.common.system::frontend.menu.more' | trans, grouped_items, { icon_only: true, menu_align: 'right' }) }}
         {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button-menu', {
             label: '@page::menu.grouped_vue' | trans,
             items: [

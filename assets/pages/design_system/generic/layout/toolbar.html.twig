@@ -74,10 +74,10 @@
                             <option>v1.2 · {{ '@page::value.draft' | trans }}</option>
                             <option>v1.1 · {{ '@page::value.published' | trans }}</option>
                         </select>
-                        {{ button_menu('ph:bold/dots-three-vertical', null, [
+                        {{ button_menu('ph:bold/dots-three-vertical', '@page::value.actions' | trans, [
                             { icon: 'ph:bold/git-branch', label: '@page::value.next' | trans, href: '#' },
                             { icon: 'ph:bold/archive', label: '@page::value.archive' | trans, href: '#' },
-                        ], { menu_align: 'right', attr: { 'aria-label': '@page::value.actions' | trans, 'data-tooltip': '@page::value.actions' | trans } }) }}
+                        ], { icon_only: true, menu_align: 'right', attr: { 'data-tooltip': '@page::value.actions' | trans } }) }}
                     </div>
                     <div class="form--input-group toolbar-demo--value">
                         <select class="form--input form--input--select">
