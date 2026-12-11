@@ -40,6 +40,12 @@
     <p>{{ '@page::section.gestures.description' | trans }}</p>
     <div class="block block--padded stack--vertical">
         <p class="demo-agent--text" data-demo-agent-text>{{ '@page::gestures.text_before' | trans }} <span data-demo-agent-phrase>{{ '@page::gestures.phrase' | trans }}</span> {{ '@page::gestures.text_after' | trans }}</p>
+        {#- What the hand strikes: a draft scribbled out, a passage crossed
+            out — still to be read. -#}
+        <div class="demo-agent--drafts">
+            <p class="demo-agent--draft" data-demo-agent-draft>{{ '@page::gestures.draft' | trans }}</p>
+            <p class="demo-agent--draft" data-demo-agent-obsolete>{{ '@page::gestures.obsolete' | trans }}</p>
+        </div>
         <div class="demo-agent--stage">
             <div class="demo-agent--column">
                 {{ button('ph:bold/target', 'A', { 'data-demo-agent-a': '' }) }}
@@ -58,6 +64,9 @@
             {{ button('ph:bold/circle-dashed', '@page::gesture.circle' | trans, { 'data-demo-agent-gesture': 'circle', 'data-label': '@page::gesture_label.circle' | trans }) }}
             {{ button('ph:bold/text-underline', '@page::gesture.underline' | trans, { 'data-demo-agent-gesture': 'underline', 'data-label': '@page::gesture_label.underline' | trans }) }}
             {{ button('ph:bold/bounding-box', '@page::gesture.frame' | trans, { 'data-demo-agent-gesture': 'frame', 'data-label': '@page::gesture_label.frame' | trans }) }}
+            {{ button('ph:bold/scribble', '@page::gesture.scribble' | trans, { 'data-demo-agent-gesture': 'scribble', 'data-label': '@page::gesture_label.scribble' | trans }) }}
+            {{ button('ph:bold/x', '@page::gesture.cross' | trans, { 'data-demo-agent-gesture': 'cross', 'data-label': '@page::gesture_label.cross' | trans }) }}
+            {{ button('ph:bold/arrow-bend-up-right', '@page::gesture.move' | trans, { 'data-demo-agent-gesture': 'move', 'data-label': '@page::gesture_label.move' | trans }) }}
         </div>
     </div>
 

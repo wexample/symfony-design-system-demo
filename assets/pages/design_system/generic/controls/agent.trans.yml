@@ -15,7 +15,7 @@ en:
       description: "A turn points at the first button, presses it, then types in the field — the agent's hand going to each before it acts, along a curve, at a hand's pace."
     gestures:
       title: Its gestures
-      description: "Every gesture of the hand, one button each: a click on B — left, right, double —, the piece dragged to the other slot, and what it does to show what it talks about: A encircled, a passage underlined, the paragraph framed, each stroke fading a few seconds later."
+      description: "Every gesture of the hand, one button each: a click on B — left, right, double —, the piece dragged to the other slot, and what it does to show what it talks about: A encircled, a passage underlined, the paragraph framed, a draft scribbled out, a passage crossed out still to be read, the piece's move shown by an arrow — each drawing fading a few seconds later."
     press:
       title: Pressing
       description: "A hand that never moves, pressed while the button beside it is — the left button or the right — and released with it: the press tuned by eye."
@@ -53,6 +53,8 @@ en:
     phrase: "underlines a precise passage"
     text_after: "of a text, or frames a whole paragraph — like this one."
     piece: Piece
+    draft: "A first draft, wrong from start to end: it should go."
+    obsolete: "An obsolete passage: to remove, still to be read meanwhile."
 
   gesture:
     click: Click
@@ -62,6 +64,9 @@ en:
     circle: Encircle
     underline: Underline
     frame: Frame
+    scribble: Scribble out
+    cross: Cross out
+    move: Show a move
 
   gesture_label:
     click: Clicks B
@@ -71,6 +76,9 @@ en:
     circle: Here, this button
     underline: This passage
     frame: This whole paragraph
+    scribble: This draft should go
+    cross: To remove
+    move: This piece goes there
 
   press:
     button: Press — left or right (hold)
@@ -97,7 +105,7 @@ fr:
       description: "Un tour montre le premier bouton, le presse, puis tape dans le champ — la main de l'agent va à chacun avant d'agir, en courbe, au rythme d'une main."
     gestures:
       title: Ses gestes
-      description: "Chaque geste de la main, un bouton chacun : un clic sur B — gauche, droit, double —, la pièce glissée vers l'autre emplacement, et ce qu'elle fait pour montrer ce dont parle l'agent : A entouré, un passage souligné, le paragraphe encadré, chaque trait s'effaçant quelques secondes plus tard."
+      description: "Chaque geste de la main, un bouton chacun : un clic sur B — gauche, droit, double —, la pièce glissée vers l'autre emplacement, et ce qu'elle fait pour montrer ce dont parle l'agent : A entouré, un passage souligné, le paragraphe encadré, un brouillon gribouillé, un passage barré qu'on lit encore, le déplacement de la pièce montré d'une flèche — chaque dessin s'effaçant quelques secondes plus tard."
     press:
       title: L'appui
       description: "Une main qui ne bouge pas, appuyée tant que le bouton à côté l'est — clic gauche ou droit — et relâchée avec lui : l'appui réglé à l'œil."
@@ -135,6 +143,8 @@ fr:
     phrase: "souligne un passage précis"
     text_after: "d'un texte, ou encadre un paragraphe entier — comme celui-ci."
     piece: Pièce
+    draft: "Un premier jet, faux de bout en bout : il doit disparaître."
+    obsolete: "Un passage périmé : à supprimer, encore lisible en attendant."
 
   gesture:
     click: Clic
@@ -144,6 +154,9 @@ fr:
     circle: Entourer
     underline: Souligner
     frame: Encadrer
+    scribble: Gribouiller
+    cross: Barrer
+    move: Montrer un déplacement
 
   gesture_label:
     click: Clique sur B
@@ -153,6 +166,9 @@ fr:
     circle: Ici, ce bouton
     underline: Ce passage
     frame: Tout ce paragraphe
+    scribble: Ce brouillon doit partir
+    cross: À supprimer
+    move: Cette pièce va là
 
   press:
     button: Appuyer — gauche ou droit (maintenir)

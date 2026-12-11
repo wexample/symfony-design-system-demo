@@ -108,7 +108,8 @@ export default class extends Page {
 
   // One gesture of the hand, on the stage: a click — left, right, double —
   // on B, the piece dragged to the other slot, A encircled, the phrase
-  // underlined, the paragraph framed.
+  // underlined, the paragraph framed, the draft scribbled out, the obsolete
+  // passage crossed out, the piece's move to the other slot shown.
   private async gesture(kind: string, label: string | null): Promise<void> {
     const cursor = this.app.services.agentTools!.cursor;
     const a = this.el.querySelector<HTMLElement>('[data-demo-agent-a]')!;
@@ -137,8 +138,26 @@ export default class extends Page {
         case 'frame':
           await cursor.show('frame', this.el.querySelector('[data-demo-agent-text]')!, { label });
           break;
+        case 'scribble':
+          await cursor.show('scribble', this.el.querySelector('[data-demo-agent-draft]')!, { label });
+          break;
+        case 'cross':
+          await cursor.show('cross', this.el.querySelector('[data-demo-agent-obsolete]')!, { label });
+          break;
+        case 'move':
+          await this.showMove(label);
+          break;
       }
     });
+  }
+
+  // Where the piece would go, shown without moving it: the piece gone
+  // round, an arrow to the slot it is not in, that slot gone round.
+  private async showMove(label: string | null): Promise<void> {
+    const piece = this.el.querySelector<HTMLElement>('[data-demo-agent-piece]')!;
+    const to = [...this.el.querySelectorAll<HTMLElement>('[data-demo-agent-slot]')].find((slot) => !slot.contains(piece))!;
+
+    await this.app.services.agentTools!.cursor.showMove(piece, to, { label });
   }
 
   // The piece carried to the slot it is not in: lifted out of the page's

@@ -4,6 +4,19 @@
 @use '@wexample/symfony-design-system/css/shapes/form';
 @use '@wexample/symfony-design-system/css/shapes/stack';
 
+// What the hand strikes: two short passages side by side.
+.demo-agent--drafts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.demo-agent--draft {
+  margin: 0;
+  max-width: 20rem;
+  color: var(--text-secondary);
+}
+
 // The stage of the gestures: the two targets side by side, a slot under each,
 // the piece in one of them.
 .demo-agent--stage {
