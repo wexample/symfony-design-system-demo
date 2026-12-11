@@ -33,6 +33,9 @@ en:
     timeline:
       title: Timeline
       description: "Steps or events one under the other on markers joined by a line, each holding whatever it needs."
+    transcript:
+      title: 'Transcript'
+      description: 'Turn by turn: each speaker''s face beside their words, the room''s reactions between — a debate, a meeting, an interview.'
 
 ar:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -66,6 +69,9 @@ ar:
     timeline:
       title: 'الجدول الزمني'
       description: 'خطوات أو أحداث واحدة تحت الأخرى على علامات مرتبطة بخط، كل منها يحمل ما يحتاجه.'
+    transcript:
+      title: 'محضر'
+      description: 'دورًا بدور: وجه كل متحدث بجانب كلماته، وردود فعل القاعة بينها — نقاش أو اجتماع أو مقابلة.'
 
 bn:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -99,6 +105,9 @@ bn:
     timeline:
       title: টাইমলাইন
       description: 'একটি লাইন দ্বারা যুক্ত চিহ্নগুলির অধীনে একের পর এক পদক্ষেপ বা ঘটনা, প্রতিটি যা যা প্রয়োজন তা ধারণ করে।'
+    transcript:
+      title: 'প্রতিলিপি'
+      description: 'পালা ধরে: প্রতিটি বক্তার মুখ তাঁর কথার পাশে, মাঝে শ্রোতাদের প্রতিক্রিয়া — বিতর্ক, সভা বা সাক্ষাৎকার।'
 
 de:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -132,6 +141,9 @@ de:
     timeline:
       title: Zeitachse
       description: 'Schritte oder Ereignisse untereinander auf Markierungen, die durch eine Linie verbunden sind, wobei jede das enthält, was sie benötigt.'
+    transcript:
+      title: 'Protokoll'
+      description: 'Wortbeitrag für Wortbeitrag: das Gesicht jedes Redners neben seinen Worten, die Reaktionen des Saals dazwischen — eine Debatte, eine Sitzung, ein Interview.'
 
 es:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -165,6 +177,9 @@ es:
     timeline:
       title: 'Línea de tiempo'
       description: 'Pasos o eventos uno debajo del otro en marcadores unidos por una línea, cada uno sosteniendo lo que necesita.'
+    transcript:
+      title: 'Transcripción'
+      description: 'Turno a turno: el rostro de cada orador junto a sus palabras, las reacciones de la sala entre ellas — un debate, una reunión, una entrevista.'
 
 fa:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -198,6 +213,9 @@ fa:
     timeline:
       title: 'خط زمانی'
       description: 'مراحل یا رویدادها یکی زیر دیگری بر روی نشانگرهایی که با یک خط متصل شده‌اند، هر کدام چیزی را که نیاز دارد در خود نگه می‌دارد.'
+    transcript:
+      title: 'صورت‌جلسه'
+      description: 'نوبت به نوبت: چهره هر سخنران کنار سخنانش، واکنش‌های سالن میان آن‌ها — یک مناظره، یک جلسه، یک مصاحبه.'
 
 fi:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -231,6 +249,9 @@ fi:
     timeline:
       title: Aikajana
       description: 'Askeleet tai tapahtumat toistensa alla merkeillä, joita yhdistää viiva, jokainen sisältää kaiken tarvitseman.'
+    transcript:
+      title: 'Pöytäkirja'
+      description: 'Puheenvuoro kerrallaan: jokaisen puhujan kasvot sanojen vieressä, salin reaktiot niiden välissä — keskustelu, kokous, haastattelu.'
 
 fr:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -264,6 +285,9 @@ fr:
     timeline:
       title: Chronologie
       description: 'Étapes ou événements les uns sous les autres sur des marqueurs reliés par une ligne, chacun tenant ce dont il a besoin.'
+    transcript:
+      title: 'Transcription'
+      description: 'Tour par tour : le visage de chaque orateur à côté de ses mots, les réactions de la salle entre eux — un débat, une réunion, un entretien.'
 
 he:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -297,6 +321,9 @@ he:
     timeline:
       title: 'ציר זמן'
       description: 'שלבים או אירועים אחד מתחת לשני על סמנים מחוברים בקו, כל אחד מחזיק את מה שהוא צריך.'
+    transcript:
+      title: 'תמליל'
+      description: 'תור אחר תור: פני כל דובר לצד דבריו, תגובות האולם ביניהם — דיון, ישיבה, ראיון.'
 
 hi:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -330,6 +357,9 @@ hi:
     timeline:
       title: कालक्रम
       description: 'चरण या घटनाएँ एक के नीचे एक मार्करों पर एक लाइन से जुड़ी हुई, प्रत्येक अपने लिए आवश्यक चीज़ धारण करती है।'
+    transcript:
+      title: 'प्रतिलेख'
+      description: 'बारी-बारी: हर वक्ता का चेहरा उसके शब्दों के पास, बीच में सभा की प्रतिक्रियाएँ — बहस, बैठक, साक्षात्कार।'
 
 id:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -363,6 +393,9 @@ id:
     timeline:
       title: 'Garis Waktu'
       description: 'Langkah atau peristiwa satu di bawah yang lain pada penanda yang dihubungkan oleh garis, masing-masing memuat apa pun yang dibutuhkan.'
+    transcript:
+      title: 'Transkrip'
+      description: 'Giliran demi giliran: wajah setiap pembicara di samping kata-katanya, reaksi ruangan di antaranya — debat, rapat, wawancara.'
 
 it:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -396,6 +429,9 @@ it:
     timeline:
       title: Cronologia
       description: "Passi o eventi uno sotto l'altro su indicatori uniti da una linea, ognuno con ciò di cui ha bisogno."
+    transcript:
+      title: 'Trascrizione'
+      description: 'Turno per turno: il volto di ogni oratore accanto alle sue parole, le reazioni della sala in mezzo — un dibattito, una riunione, un''intervista.'
 
 ja:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -429,6 +465,9 @@ ja:
     timeline:
       title: タイムライン
       description: マーカーによって線でつながれた一つの下に他のステップやイベントが並び、それぞれが必要なものを保持する。
+    transcript:
+      title: '議事録'
+      description: '発言ごとに：話者の顔をその言葉の横に、会場の反応をその間に — 討論、会議、インタビュー。'
 
 ko:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -462,6 +501,9 @@ ko:
     timeline:
       title: 타임라인
       description: '선으로 연결된 마커 아래에 하나씩 배치된 단계 또는 이벤트, 각 마커는 필요한 모든 것을 담고 있습니다.'
+    transcript:
+      title: '회의록'
+      description: '발언 차례대로: 각 발언자의 얼굴을 말 옆에, 청중의 반응을 그 사이에 — 토론, 회의, 인터뷰.'
 
 nl:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -495,6 +537,9 @@ nl:
     timeline:
       title: Tijdlijn
       description: 'Stappen of gebeurtenissen onder elkaar op markeringen verbonden door een lijn, elk met wat het nodig heeft.'
+    transcript:
+      title: 'Verslag'
+      description: 'Beurt na beurt: het gezicht van elke spreker naast zijn woorden, de reacties van de zaal ertussen — een debat, een vergadering, een interview.'
 
 pl:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -528,6 +573,9 @@ pl:
     timeline:
       title: 'Oś czasu'
       description: 'Kroki lub wydarzenia jeden pod drugim na znacznikach połączonych linią, każdy trzymający to, czego potrzebuje.'
+    transcript:
+      title: 'Stenogram'
+      description: 'Wypowiedź po wypowiedzi: twarz każdego mówcy obok jego słów, reakcje sali pomiędzy — debata, zebranie, wywiad.'
 
 pt_BR:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -561,6 +609,9 @@ pt_BR:
     timeline:
       title: 'Linha do tempo'
       description: 'Passos ou eventos um abaixo do outro em marcadores conectados por uma linha, cada um contendo o que precisa.'
+    transcript:
+      title: 'Transcrição'
+      description: 'Turno a turno: o rosto de cada orador ao lado de suas palavras, as reações da sala entre elas — um debate, uma reunião, uma entrevista.'
 
 ru:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -594,6 +645,9 @@ ru:
     timeline:
       title: Хронология
       description: 'Этапы или события один под другим на маркерах, соединенных линией, каждый из которых содержит всё, что ему нужно.'
+    transcript:
+      title: 'Стенограмма'
+      description: 'Реплика за репликой: лицо каждого выступающего рядом с его словами, реакции зала между ними — дебаты, заседание, интервью.'
 
 th:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -627,6 +681,9 @@ th:
     timeline:
       title: ไทม์ไลน์
       description: ขั้นตอนหรือเหตุการณ์หนึ่งใต้กันบนเครื่องหมายที่เชื่อมต่อด้วยเส้นแต่ละอันถือสิ่งที่มันต้องการ.
+    transcript:
+      title: 'บันทึกถ้อยคำ'
+      description: 'ทีละรอบ: ใบหน้าของผู้พูดแต่ละคนข้างถ้อยคำของเขา ปฏิกิริยาของที่ประชุมอยู่ระหว่างนั้น — การอภิปราย การประชุม การสัมภาษณ์'
 
 tr:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -660,6 +717,9 @@ tr:
     timeline:
       title: 'Zaman Çizelgesi'
       description: 'Birbiri ardına gelen adımlar veya olaylar, bir çizgiyle birleştirilmiş işaretçiler üzerinde, her biri ihtiyaç duyduğu her şeyi taşıyor.'
+    transcript:
+      title: 'Tutanak'
+      description: 'Söz sırasıyla: her konuşmacının yüzü sözlerinin yanında, salonun tepkileri aralarında — bir tartışma, bir toplantı, bir röportaj.'
 
 ur:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -693,6 +753,9 @@ ur:
     timeline:
       title: 'ٹائم لائن'
       description: 'ایک کے نیچے ایک قدم یا واقعات نشانوں پر ایک لائن کے ساتھ جڑے ہوئے، ہر ایک اپنی ضرورت کے مطابق جو بھی رکھتا ہے۔'
+    transcript:
+      title: 'روداد'
+      description: 'باری باری: ہر مقرر کا چہرہ اس کے الفاظ کے ساتھ، درمیان میں ہال کے ردعمل — مباحثہ، اجلاس، انٹرویو۔'
 
 vi:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -726,6 +789,9 @@ vi:
     timeline:
       title: 'Dòng thời gian'
       description: 'Các bước hoặc sự kiện xếp chồng lên nhau trên các dấu hiệu được nối bởi một đường, mỗi dấu hiệu giữ bất cứ thứ gì nó cần.'
+    transcript:
+      title: 'Biên bản'
+      description: 'Lần lượt từng lượt: gương mặt mỗi người phát biểu bên lời của họ, phản ứng của hội trường xen giữa — một cuộc tranh luận, một cuộc họp, một cuộc phỏng vấn.'
 
 zh:
   ~extends: '@WexampleSymfonyLoaderBundle.config.design_system.app.index'
@@ -759,3 +825,6 @@ zh:
     timeline:
       title: 时间线
       description: 一个接一个的步骤或事件，标记通过线连接，每个标记持有其所需的内容。
+    transcript:
+      title: '记录'
+      description: '逐轮呈现：每位发言人的头像在其话语旁，会场反应穿插其间——辩论、会议、访谈。'

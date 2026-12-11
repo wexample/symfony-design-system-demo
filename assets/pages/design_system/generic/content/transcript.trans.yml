@@ -1,0 +1,69 @@
+en:
+  ~extends: "@WexampleSymfonyLoaderBundle.config.design_system.app.index"
+
+  page_title: Transcript
+  page_icon: ph:bold/chats-teardrop
+
+  intro: "A record of words read back turn by turn — a debate, a meeting, an interview —, at the page's width: each speaker's face in a column of its own, a rule down its side, their name and what they speak as, then their words. A turn of a few words, the chair giving the floor, is drawn smaller; the room's reactions sit quietly under the speech they came within. A face stays in sight while a long speech goes by."
+
+  section:
+    sitting:
+      title: A council sitting
+      description: "Two speakers with a picture, one with their initials: a speaker without a picture is named by them."
+
+  speaker:
+    chair: Madam Chair
+
+  capacity:
+    chair: chair of the sitting
+    rapporteur: rapporteur of the budget committee
+
+  turn:
+    open: "The sitting is open. On the agenda, the budget for the coming year. The floor is given to the rapporteur."
+    report: |-
+      Madam Chair, dear colleagues, the budget before you holds its course: spending kept within last year's bounds, and investment where the town needs it most.
+      The renovation of the two schools on the north side comes first. Their roofs leak, their heating is forty years old, and every winter costs us more in repairs than the work itself would.
+      Second, the library's hours: opened on Sunday mornings, it would serve the families who cannot come during the week. The committee asks you to vote it.
+      Last, a reserve kept for the unforeseen, as each year. I thank the services for their work on these figures.
+    applause: "Applause on several benches."
+    floor: "Thank you. The floor is given to Mrs Benali."
+    answer: |-
+      Madam Chair, we will vote for the schools — nobody here could do otherwise.
+      But the library's Sunday hours are paid for by cutting the sports grants, and the committee did not say so. We ask for that line to be voted apart.
+    murmurs: "Murmurs."
+    close: "The vote on the separate line is granted. The sitting is suspended for ten minutes."
+
+fr:
+  ~extends: "@WexampleSymfonyLoaderBundle.config.design_system.app.index"
+
+  page_title: Transcription
+  page_icon: ph:bold/chats-teardrop
+
+  intro: "Un compte rendu lu tour par tour — un débat, une réunion, un entretien —, à la largeur de la page : le visage de chaque orateur dans une colonne à lui, un filet à sa droite, son nom et sa qualité, puis ses mots. Un tour de quelques mots, la présidence qui donne la parole, est dessiné plus petit ; les réactions de la salle se lisent discrètement sous l'intervention où elles sont venues. Le visage reste en vue pendant un long discours."
+
+  section:
+    sitting:
+      title: Une séance du conseil
+      description: "Deux orateurs avec une photo, une avec ses initiales : un orateur sans photo est nommé par elles."
+
+  speaker:
+    chair: Mme la présidente
+
+  capacity:
+    chair: présidente de séance
+    rapporteur: rapporteur de la commission des finances
+
+  turn:
+    open: "La séance est ouverte. À l'ordre du jour, le budget de l'année à venir. La parole est au rapporteur."
+    report: |-
+      Madame la présidente, chers collègues, le budget qui vous est soumis tient son cap : des dépenses contenues dans les limites de l'an passé, et l'investissement là où la ville en a le plus besoin.
+      La rénovation des deux écoles du quartier nord vient en premier. Leurs toitures fuient, leur chauffage a quarante ans, et chaque hiver nous coûte davantage en réparations que les travaux eux-mêmes.
+      Ensuite, les horaires de la médiathèque : ouverte le dimanche matin, elle servirait les familles qui ne peuvent venir en semaine. La commission vous demande de le voter.
+      Enfin, une réserve pour l'imprévu, comme chaque année. Je remercie les services pour leur travail sur ces chiffres.
+    applause: "Applaudissements sur plusieurs bancs."
+    floor: "Merci. La parole est à Mme Benali."
+    answer: |-
+      Madame la présidente, nous voterons les écoles — personne ici ne pourrait faire autrement.
+      Mais l'ouverture du dimanche est financée en réduisant les subventions sportives, et la commission ne l'a pas dit. Nous demandons que cette ligne soit votée à part.
+    murmurs: "Murmures."
+    close: "Le vote séparé est accordé. La séance est suspendue dix minutes."

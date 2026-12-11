@@ -7,6 +7,7 @@ en:
     effects: Effects
     dates: Dates
     timeline: Timeline
+    transcript: 'Transcript'
     console: Console
     graph_log: Graph log
 
@@ -19,6 +20,7 @@ ar:
     effects: التأثيرات
     dates: تواريخ
     timeline: 'الجدول الزمني'
+    transcript: 'محضر'
     console: 'وحدة التحكم'
     graph_log: 'سجل الرسوم البيانية'
 
@@ -31,6 +33,7 @@ bn:
     effects: এফেক্টস
     dates: তারিখ
     timeline: কালানুক্রম
+    transcript: 'প্রতিলিপি'
     console: কনসোল
     graph_log: 'গ্রাফ লগ'
 
@@ -43,6 +46,7 @@ de:
     effects: Effekte
     dates: Termine
     timeline: Zeitleiste
+    transcript: 'Protokoll'
     console: Konsole
     graph_log: Graphprotokoll
 
@@ -55,6 +59,7 @@ es:
     effects: Efectos
     dates: Fechas
     timeline: Cronología
+    transcript: 'Transcripción'
     console: Consola
     graph_log: 'Registro gráfico'
 
@@ -67,6 +72,7 @@ fa:
     effects: افکت‌ها
     dates: تاریخ‌ها
     timeline: زمان‌بندی
+    transcript: 'صورت‌جلسه'
     console: کنسول
     graph_log: 'گزارش گراف'
 
@@ -79,6 +85,7 @@ fi:
     effects: Efektit
     dates: Päivämäärät
     timeline: Aikajana
+    transcript: 'Pöytäkirja'
     console: Konsoli
     graph_log: 'Graafinen loki'
 
@@ -91,6 +98,7 @@ fr:
     effects: Effets
     dates: Dates
     timeline: Chronologie
+    transcript: 'Transcription'
     console: Console
     graph_log: 'Journal graphique'
 
@@ -103,6 +111,7 @@ he:
     effects: אפקטים
     dates: תאריכים
     timeline: 'ציר זמן'
+    transcript: 'תמליל'
     console: קונסולה
     graph_log: 'יומן גרפים'
 
@@ -115,6 +124,7 @@ hi:
     effects: प्रभाव
     dates: तिथियाँ
     timeline: कालक्रम
+    transcript: 'प्रतिलेख'
     console: कंसोल
     graph_log: 'ग्राफ लॉग'
 
@@ -127,6 +137,7 @@ id:
     effects: Efek
     dates: Tanggal
     timeline: 'Garis Waktu'
+    transcript: 'Transkrip'
     console: Konsol
     graph_log: 'Log grafik'
 
@@ -139,6 +150,7 @@ it:
     effects: Effetti
     dates: Date
     timeline: Cronologia
+    transcript: 'Trascrizione'
     console: Console
     graph_log: 'Registro grafico'
 
@@ -151,6 +163,7 @@ ja:
     effects: エフェクト
     dates: 日付
     timeline: タイムライン
+    transcript: '議事録'
     console: コンソール
     graph_log: グラフログ
 
@@ -163,6 +176,7 @@ ko:
     effects: 효과
     dates: 날짜
     timeline: 타임라인
+    transcript: '회의록'
     console: 콘솔
     graph_log: '그래프 로그'
 
@@ -175,6 +189,7 @@ nl:
     effects: Effecten
     dates: Data
     timeline: Tijdlijn
+    transcript: 'Verslag'
     console: Console
     graph_log: Grafieklog
 
@@ -187,6 +202,7 @@ pl:
     effects: Efekty
     dates: Daty
     timeline: 'Oś czasu'
+    transcript: 'Stenogram'
     console: Konsola
     graph_log: 'Dziennik grafów'
 
@@ -199,6 +215,7 @@ pt_BR:
     effects: Efeitos
     dates: Datas
     timeline: 'Linha do Tempo'
+    transcript: 'Transcrição'
     console: Console
     graph_log: 'Registro de Gráficos'
 
@@ -211,6 +228,7 @@ ru:
     effects: Эффекты
     dates: Даты
     timeline: Хронология
+    transcript: 'Стенограмма'
     console: Консоль
     graph_log: 'Журнал графиков'
 
@@ -223,6 +241,7 @@ th:
     effects: เอฟเฟกต์
     dates: วันที่
     timeline: ไทม์ไลน์
+    transcript: 'บันทึกถ้อยคำ'
     console: คอนโซล
     graph_log: บันทึกกราฟ
 
@@ -235,6 +254,7 @@ tr:
     effects: SAME
     dates: Tarihlerin
     timeline: 'Zaman Çizgisi'
+    transcript: 'Tutanak'
     console: Konsol
     graph_log: 'Grafik günlüğü'
 
@@ -247,6 +267,7 @@ ur:
     effects: افیکٹس
     dates: تاریخیں
     timeline: 'ٹائم لائن'
+    transcript: 'روداد'
     console: کنسول
     graph_log: 'گراف لاگ'
 
@@ -259,6 +280,7 @@ vi:
     effects: 'Hiệu ứng'
     dates: 'Ngày tháng'
     timeline: 'Dòng thời gian'
+    transcript: 'Biên bản'
     console: 'Bảng điều khiển'
     graph_log: 'Nhật ký đồ thị'
 
@@ -271,5 +293,6 @@ zh:
     effects: 特效
     dates: 日期
     timeline: 时间线
+    transcript: '记录'
     console: 控制台
     graph_log: 图表日志

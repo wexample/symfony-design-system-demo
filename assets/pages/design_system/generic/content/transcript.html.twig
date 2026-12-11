@@ -1,0 +1,25 @@
+{%- extends '@WexampleSymfonyDesignSystemDemoBundle/pages/design_system/generic/content/layout/layout-content.html.twig' -%}
+
+{#- A sitting of a town council, read back turn by turn: the chair giving
+    the floor — brief turns, drawn small —, speeches of several paragraphs,
+    the room reacting between them. Faces drawn from a seed (avatar_url), one
+    speaker without a picture: their initials. -#}
+{%- block page_body -%}
+    <p class="lead">{{ '@page::intro' | trans }}</p>
+
+    {%- set chair = { speaker: '@page::speaker.chair' | trans, capacity: '@page::capacity.chair' | trans, avatar: avatar_url('claire-morel') } -%}
+    {%- set rapporteur = { speaker: 'M. Paul Girard', capacity: '@page::capacity.rapporteur' | trans, avatar: avatar_url('paul-girard'), href: '#' } -%}
+    {%- set member = { speaker: 'Mme Inès Benali', href: '#' } -%}
+
+    <h2>{{ '@page::section.sitting.title' | trans }}</h2>
+    <p>{{ '@page::section.sitting.description' | trans }}</p>
+    {{ transcript([
+        chair|merge({ text: '@page::turn.open' | trans }),
+        rapporteur|merge({ text: '@page::turn.report' | trans }),
+        { kind: 'reaction', text: '@page::turn.applause' | trans },
+        chair|merge({ text: '@page::turn.floor' | trans }),
+        member|merge({ text: '@page::turn.answer' | trans }),
+        { kind: 'reaction', text: '@page::turn.murmurs' | trans },
+        chair|merge({ text: '@page::turn.close' | trans }),
+    ]) }}
+{%- endblock -%}
