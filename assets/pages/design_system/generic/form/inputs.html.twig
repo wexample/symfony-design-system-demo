@@ -81,10 +81,10 @@
     <div class="lead">{{ '@page::section.scale.description' | trans }}</div>
     <form class="block block--padded form form--columns" onsubmit="return false">
         {{ gallery.field(render_pass, 'radio-input', { id: 'scale_window', name: 'window', label: '@page::scale.window' | trans, choices: window_options, value: '6', segmented: true }) }}
-        {{ gallery.field(render_pass, 'range-input', { id: 'scale_coverage', name: 'coverage', label: '@page::scale.coverage' | trans, min: 0.5, max: 2, step: 0.05, value: 1.2 }) }}
-        {{ gallery.field(render_pass, 'range-input', { id: 'scale_buffer', name: 'buffer', label: '@page::scale.buffer' | trans, min: 0, max: 8, step: 1, value: 2, suffix: '@page::scale.weeks' | trans }) }}
-        {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/radio-input', { id: 'scale_vue_window', name: 'vue_window', label: '@page::scale.window' | trans, options: window_options|map(option => option|merge({ label: option.label|trans })), modelValue: '3', segmented: true, translate: false }) }}
-        {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/range-input', { id: 'scale_vue_buffer', name: 'vue_buffer', label: '@page::scale.buffer' | trans, min: 0, max: 8, step: 1, modelValue: 4, suffix: '@page::scale.weeks' | trans, translate: false }) }}
+        {{ gallery.field(render_pass, 'range-input', { id: 'scale_coverage', name: 'coverage', label: '@page::scale.coverage' | trans, min: 0.5, max: 2, step: 0.05, value: '1.2' }) }}
+        {{ gallery.field(render_pass, 'range-input', { id: 'scale_buffer', name: 'buffer', label: '@page::scale.buffer' | trans, min: 0, max: 8, step: 1, value: '2', suffix: '@page::scale.weeks' | trans }) }}
+        {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/radio-input', { id: 'scale_vue_window', name: 'vue_window', label: '@page::scale.window' | trans, choices: window_options|map(option => option|merge({ label: option.label|trans })), modelValue: '3', segmented: true, translate: false }) }}
+        {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/range-input', { id: 'scale_vue_buffer', name: 'vue_buffer', label: '@page::scale.buffer' | trans, min: 0, max: 8, step: 1, modelValue: '4', suffix: '@page::scale.weeks' | trans, translate: false }) }}
     </form>
 
     {#- Frozen fields beside an editable one, so the difference reads at a
@@ -93,11 +93,11 @@
     <h2>{{ '@page::section.frozen.title' | trans }}</h2>
     <div class="lead">{{ '@page::section.frozen.description' | trans }}</div>
     <div class="block block--padded form form--columns">
-        {{ gallery.field(render_pass, 'text-input', { id: 'frozen_editable', label: '@page::frozen.editable' | trans, value: 'Maya Lindqvist' }) }}
-        {{ gallery.field(render_pass, 'text-input', { id: 'frozen_text', label: '@page::field.text' | trans, value: 'Maya Lindqvist', input_attr: 'readonly aria-readonly="true"' }) }}
-        {{ gallery.field(render_pass, 'date-input', { id: 'frozen_date', label: '@page::field.date' | trans, value: '1990-04-12', input_attr: 'readonly aria-readonly="true"' }) }}
-        {{ gallery.field(render_pass, 'number-input', { id: 'frozen_number', label: '@page::field.number' | trans, value: '36', input_attr: 'readonly aria-readonly="true"' }) }}
-        {{ gallery.field(render_pass, 'textarea-input', { id: 'frozen_textarea', label: '@page::field.textarea' | trans, rows: 2, value: 'Storgatan 12, 114 51 Stockholm', input_attr: 'readonly aria-readonly="true"' }) }}
+        {{ gallery.field(render_pass, 'text-input', { id: 'frozen_editable', name: 'frozen_editable', label: '@page::frozen.editable' | trans, value: 'Maya Lindqvist' }) }}
+        {{ gallery.field(render_pass, 'text-input', { id: 'frozen_text', name: 'frozen_text', label: '@page::field.text' | trans, value: 'Maya Lindqvist', input_attr: 'readonly aria-readonly="true"' }) }}
+        {{ gallery.field(render_pass, 'date-input', { id: 'frozen_date', name: 'frozen_date', label: '@page::field.date' | trans, value: '1990-04-12', input_attr: 'readonly aria-readonly="true"' }) }}
+        {{ gallery.field(render_pass, 'number-input', { id: 'frozen_number', name: 'frozen_number', label: '@page::field.number' | trans, value: '36', input_attr: 'readonly aria-readonly="true"' }) }}
+        {{ gallery.field(render_pass, 'textarea-input', { id: 'frozen_textarea', name: 'frozen_textarea', label: '@page::field.textarea' | trans, rows: 2, value: 'Storgatan 12, 114 51 Stockholm', input_attr: 'readonly aria-readonly="true"' }) }}
         <div class="form--group form--group--display">
             <span class="form--label">{{ '@page::frozen.created' | trans }}</span>
             <span class="form--display-value">12 April 2026</span>
