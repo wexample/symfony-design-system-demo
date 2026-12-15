@@ -1,0 +1,36 @@
+{%- extends '@WexampleSymfonyDesignSystemDemoBundle/pages/design_system/generic/form/layout/layout-form.html.twig' -%}
+
+{#- A bank of knobs, as a studio's console holds its settings: small, side by
+    side, their labels a word, what each is for in its tooltip; one turned
+    from the middle — a balance. The same knobs twice, drawn by twig then by
+    vue. -#}
+{%- macro knob(render_pass, options) -%}
+    {{ component(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/knob-input', {}, options) }}
+{%- endmacro -%}
+
+{%- block page_body -%}
+    {% import _self as console %}
+
+    <p class="lead">{{ '@page::intro' | trans }}</p>
+
+    <h2>{{ '@page::section.twig.title' | trans }}</h2>
+    <div class="lead">{{ '@page::section.twig.description' | trans }}</div>
+    <form class="block block--padded form" onsubmit="return false">
+        <div class="cluster">
+            {{ console.knob(render_pass, { id: 'knob_volume', name: 'volume', label: '@page::knob.volume' | trans, help: '@page::knob.volume_help' | trans, min: 0, max: 100, value: '80', suffix: '%' }) }}
+            {{ console.knob(render_pass, { id: 'knob_pan', name: 'pan', label: '@page::knob.pan' | trans, help: '@page::knob.pan_help' | trans, min: -100, max: 100, origin: 0, value: '-30' }) }}
+            {{ console.knob(render_pass, { id: 'knob_gain', name: 'gain', label: '@page::knob.gain' | trans, help: '@page::knob.gain_help' | trans, min: 0, max: 2, step: 0.05, origin: 1, value: '1.25' }) }}
+            {{ console.knob(render_pass, { id: 'knob_rate', name: 'rate', label: '@page::knob.rate' | trans, min: 1, max: 16, value: '4' }) }}
+        </div>
+    </form>
+
+    <h2>{{ '@page::section.vue.title' | trans }}</h2>
+    <div class="lead">{{ '@page::section.vue.description' | trans }}</div>
+    <form class="block block--padded form" onsubmit="return false">
+        <div class="cluster">
+            {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/knob-input', { id: 'knob_vue_volume', name: 'vue_volume', label: '@page::knob.volume' | trans, help: '@page::knob.volume_help' | trans, min: 0, max: 100, modelValue: '50', suffix: '%', translate: false }) }}
+            {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/knob-input', { id: 'knob_vue_pan', name: 'vue_pan', label: '@page::knob.pan' | trans, help: '@page::knob.pan_help' | trans, min: -100, max: 100, origin: 0, modelValue: '40', translate: false }) }}
+            {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/knob-input', { id: 'knob_vue_gain', name: 'vue_gain', label: '@page::knob.gain' | trans, help: '@page::knob.gain_help' | trans, min: 0, max: 2, step: 0.05, origin: 1, modelValue: '0.75', translate: false }) }}
+        </div>
+    </form>
+{%- endblock -%}
