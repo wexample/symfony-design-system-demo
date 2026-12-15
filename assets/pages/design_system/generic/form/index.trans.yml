@@ -12,9 +12,6 @@ en:
     inputs:
       title: Inputs
       description: "Every field the system ships, and the contract that lets an agent take one over, fill it and give it back."
-    knobs:
-      title: Knobs
-      description: "A number turned on a knob, small among others: its label a word, what it is for in its tooltip."
     basic:
       title: Basic forms
       description: "The plain case: a form rendered by the server, sent by the browser, answered by a page."
@@ -204,9 +201,6 @@ fr:
     inputs:
       title: 'Champs'
       description: 'Chaque champ que le système fournit et le contrat qui permet à un agent de le prendre, de le remplir et de le rendre.'
-    knobs:
-      title: Potards
-      description: "Un nombre réglé sur un potard, petit parmi d'autres : son libellé un mot, ce à quoi il sert dans son infobulle."
     basic:
       title: 'Formulaires de base'
       description: 'Le cas simple : un formulaire rendu par le serveur, envoyé par le navigateur, répondu par une page.'

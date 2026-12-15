@@ -87,6 +87,36 @@
         {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/range-input', { id: 'scale_vue_buffer', name: 'vue_buffer', label: '@page::scale.buffer' | trans, min: 0, max: 8, step: 1, modelValue: '4', suffix: '@page::scale.weeks' | trans, translate: false }) }}
     </form>
 
+    {#- A number turned on a knob, as a studio's console holds its settings:
+        small, side by side, their labels a word, what each is for in its
+        tooltip; one turned from the middle — a balance. Drawn by twig then by
+        vue in one row; then a dense row of mini ones, their rings alone. -#}
+    <h2>{{ '@page::section.knobs.title' | trans }}</h2>
+    <div class="lead">{{ '@page::section.knobs.description' | trans }}</div>
+    <form class="block block--padded form" onsubmit="return false">
+        <div class="cluster">
+            {{ gallery.field(render_pass, 'knob-input', { id: 'knob_volume', name: 'volume', label: '@page::knob.volume' | trans, help: '@page::knob.volume_help' | trans, min: 0, max: 100, value: '80', suffix: '%' }) }}
+            {{ gallery.field(render_pass, 'knob-input', { id: 'knob_pan', name: 'pan', label: '@page::knob.pan' | trans, help: '@page::knob.pan_help' | trans, min: -100, max: 100, origin: 0, value: '-30' }) }}
+            {{ gallery.field(render_pass, 'knob-input', { id: 'knob_gain', name: 'gain', label: '@page::knob.gain' | trans, help: '@page::knob.gain_help' | trans, min: 0, max: 2, step: 0.05, origin: 1, value: '1.25' }) }}
+            {{ gallery.field(render_pass, 'knob-input', { id: 'knob_rate', name: 'rate', label: '@page::knob.rate' | trans, min: 1, max: 16, value: '4' }) }}
+            {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/knob-input', { id: 'knob_vue_volume', name: 'vue_volume', label: '@page::knob.volume' | trans, help: '@page::knob.volume_help' | trans, min: 0, max: 100, modelValue: '50', suffix: '%', translate: false }) }}
+            {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/knob-input', { id: 'knob_vue_pan', name: 'vue_pan', label: '@page::knob.pan' | trans, help: '@page::knob.pan_help' | trans, min: -100, max: 100, origin: 0, modelValue: '40', translate: false }) }}
+            {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/knob-input', { id: 'knob_vue_gain', name: 'vue_gain', label: '@page::knob.gain' | trans, help: '@page::knob.gain_help' | trans, min: 0, max: 2, step: 0.05, origin: 1, modelValue: '0.75', translate: false }) }}
+        </div>
+    </form>
+    <h3>{{ '@page::section.knobs_mini.title' | trans }}</h3>
+    <div class="lead">{{ '@page::section.knobs_mini.description' | trans }}</div>
+    <form class="block block--padded form" onsubmit="return false">
+        <div class="cluster">
+            {% for send in 1..4 %}
+                {{ gallery.field(render_pass, 'knob-input', { id: 'knob_send_' ~ send, name: 'send_' ~ send, label: '@page::knob.send' | trans({ '%number%': send }), min: 0, max: 100, value: (send * 20) ~ '', suffix: '%', mini: true }) }}
+            {% endfor %}
+            {% for band in ['low', 'mid', 'high'] %}
+                {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/knob-input', { id: 'knob_vue_' ~ band, name: 'vue_' ~ band, label: ('@page::knob.' ~ band) | trans, help: '@page::knob.band_help' | trans, min: -12, max: 12, step: 0.5, origin: 0, modelValue: '0', suffix: 'dB', mini: true, translate: false }) }}
+            {% endfor %}
+        </div>
+    </form>
+
     {#- Frozen fields beside an editable one, so the difference reads at a
         glance: the forms package renders a field frozen by Symfony's `disabled`
         exactly this way, and a display value with the markup below. -#}
@@ -111,8 +141,8 @@
     <div class="block block--padded form form--columns">
         <p class="text-secondary form--span">{{ '@page::frozen.vue' | trans }}</p>
         {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/text-input', { id: 'frozen_vue_text', name: 'vue_text', label: '@page::field.text' | trans, modelValue: 'Maya Lindqvist', required: true, readonly: true, translate: false }) }}
-        {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/select-input', { id: 'frozen_vue_select', name: 'vue_select', label: '@page::field.select' | trans, options: vue_options, modelValue: 'two', readonly: true, translate: false }) }}
-        {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/radio-input', { id: 'frozen_vue_radio', name: 'vue_radio', label: '@page::field.radio' | trans, options: vue_options, modelValue: 'three', readonly: true, translate: false }) }}
+        {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/select-input', { id: 'frozen_vue_select', name: 'vue_select', label: '@page::field.select' | trans, choices: vue_options, modelValue: 'two', readonly: true, translate: false }) }}
+        {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/radio-input', { id: 'frozen_vue_radio', name: 'vue_radio', label: '@page::field.radio' | trans, choices: vue_options, modelValue: 'three', readonly: true, translate: false }) }}
         {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/switch-input', { id: 'frozen_vue_switch', name: 'vue_switch', label: '@page::field.switch' | trans, modelValue: true, checkedLabel: '@page::frozen.switch_on' | trans, uncheckedLabel: '@page::frozen.switch_off' | trans, readonly: true, translate: false }) }}
         {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/file-input', { id: 'frozen_vue_file', name: 'vue_file', label: '@page::field.file' | trans, modelValue: 'passport-maya.pdf', readonly: true, translate: false }) }}
         {{ vue(render_pass, '@WexampleSymfonyDesignSystemBundle/components/form/otp-input', { id: 'frozen_vue_code', name: 'vue_code', label: '@page::field.code' | trans, modelValue: '482915', autoSubmit: false, readonly: true, translate: false }) }}
@@ -122,8 +152,8 @@
     <h2>{{ '@page::section.actions.title' | trans }}</h2>
     <div class="lead">{{ '@page::section.actions.description' | trans }}</div>
     <div class="block block--padded cluster">
-        {{ gallery.field(render_pass, 'button-input', { id: 'demo_button', label: '@page::field.button' | trans }) }}
-        {{ gallery.field(render_pass, 'submit-input', { id: 'demo_submit', label: '@page::field.submit' | trans, primary: true }) }}
+        {{ gallery.field(render_pass, 'button-input', { id: 'demo_button', name: 'demo_button', label: '@page::field.button' | trans }) }}
+        {{ gallery.field(render_pass, 'submit-input', { id: 'demo_submit', name: 'demo_submit', label: '@page::field.submit' | trans, primary: true }) }}
     </div>
 
     <h2>{{ '@page::section.code.title' | trans }}</h2>
