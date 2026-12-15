@@ -4,7 +4,7 @@ en:
   page_title: Knobs
   page_icon: ph:bold/gauge
 
-  intro: "`knob-input` turns a number on a knob, as a studio's console holds its settings — for a rich screen whose readers know what each setting does. Small where a slider is long: its label a word under it, the value said in its place while it is turned or pointed at, what it is for (`help`) in its tooltip. Its arc is lit from its `origin`: the start of its scale, or its middle for a balance. From symfony-forms, `KnobInputType`, kind `knob` in a definition."
+  intro: "`knob-input` turns a number on a knob, as a studio's console holds its settings — for a rich screen whose readers know what each setting does. Small where a slider is long: its label a word under it, the value said in its place while it is turned or pointed at, what it is for (`help`) in its tooltip. Its arc is lit from its `origin`: the start of its scale, or its middle for a balance. Double-clicked — or Enter pressed on it —, its value is typed in: Enter sets it, Escape lets it be. From symfony-forms, `KnobInputType`, kind `knob` in a definition."
 
   section:
     twig:
@@ -13,6 +13,9 @@ en:
     vue:
       title: Drawn by a vue
       description: "The same knob, emitting a number on each step: a page recomputes as it turns. Its form hears it as any other field (`form-field:change`), each step and once let go."
+    mini:
+      title: Mini
+      description: "`mini`: half its size, its ring alone, for a dense row of settings — sends drawn by the server, an equaliser by vues. Its label and what it is for in its tooltip, still its name for whoever reads the page aloud; its value said under it while it is turned or pointed at, typed in there once double-clicked."
 
   knob:
     volume: Vol
@@ -22,6 +25,11 @@ en:
     gain: Gain
     gain_help: What the signal is multiplied by; at 1, as it comes.
     rate: Rate
+    send: "Send %number%"
+    low: Low
+    mid: Mid
+    high: High
+    band_help: Cut or boost; at 0, as it comes.
 
 fr:
   ~extends: "@WexampleSymfonyLoaderBundle.config.design_system.app.index"
@@ -29,7 +37,7 @@ fr:
   page_title: Potards
   page_icon: ph:bold/gauge
 
-  intro: "`knob-input` règle un nombre sur un potard, comme une console de studio tient ses réglages — pour un écran riche dont les lecteurs savent ce que fait chaque réglage. Petit là où un curseur est long : son libellé un mot dessous, la valeur affichée à sa place pendant qu'on le tourne ou qu'on le survole, ce à quoi il sert (`help`) dans son infobulle. Son arc s'allume depuis son `origin` : le début de son échelle, ou son milieu pour une balance. Côté symfony-forms, `KnobInputType`, type `knob` dans une définition."
+  intro: "`knob-input` règle un nombre sur un potard, comme une console de studio tient ses réglages — pour un écran riche dont les lecteurs savent ce que fait chaque réglage. Petit là où un curseur est long : son libellé un mot dessous, la valeur affichée à sa place pendant qu'on le tourne ou qu'on le survole, ce à quoi il sert (`help`) dans son infobulle. Son arc s'allume depuis son `origin` : le début de son échelle, ou son milieu pour une balance. Double-cliqué — ou Entrée pressée dessus —, sa valeur se tape au clavier : Entrée la règle, Échap la laisse. Côté symfony-forms, `KnobInputType`, type `knob` dans une définition."
 
   section:
     twig:
@@ -38,6 +46,9 @@ fr:
     vue:
       title: Dessiné par une vue
       description: "Le même potard, qui émet un nombre à chaque cran : une page recalcule pendant qu'on le tourne. Son formulaire l'entend comme n'importe quel champ (`form-field:change`), à chaque cran et une fois relâché."
+    mini:
+      title: Mini
+      description: "`mini` : deux fois plus petit, son anneau seul, pour une rangée dense de réglages — des envois dessinés par le serveur, un égaliseur par des vues. Son libellé et ce à quoi il sert dans son infobulle, toujours son nom pour qui lit la page à voix haute ; sa valeur affichée dessous pendant qu'on le tourne ou qu'on le survole, tapée là une fois double-cliqué."
 
   knob:
     volume: Vol
@@ -47,3 +58,8 @@ fr:
     gain: Gain
     gain_help: Ce par quoi le signal est multiplié ; à 1, tel qu'il arrive.
     rate: Vitesse
+    send: "Envoi %number%"
+    low: Graves
+    mid: Médiums
+    high: Aigus
+    band_help: Couper ou accentuer ; à 0, tel qu'il arrive.
