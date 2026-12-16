@@ -1,6 +1,6 @@
 # symfony-design-system-demo
 
-Version: 15.0.17
+Version: 15.0.18
 
 Design system showcase pages for Symfony
 
