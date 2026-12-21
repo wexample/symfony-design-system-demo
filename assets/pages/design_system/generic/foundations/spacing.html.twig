@@ -29,6 +29,36 @@
         {%- endfor -%}
     </div>
 
+    <h2>{{ '@page::section.scale.title' | trans }}</h2>
+    <div class="lead">{{ '@page::section.scale.description' | trans }}</div>
+    {#- The same content three times, each column a region declaring its
+        density (`is-density-<name>`): nothing below is told which. -#}
+    <div class="grid grid--3 spacing-densities">
+        {%- for name in ['fat', 'default', 'slim'] -%}
+            <section class="block block--card is-density-{{ name }}">
+                <div class="block--title">
+                    <h3 class="block--title-label"><code>{{ name }}</code></h3>
+                </div>
+                <div class="block--body stack--vertical">
+                    <div class="toolbar toolbar--shaded">
+                        {{ button('ph:bold/plus', '@page::density.action' | trans) }}
+                        {{ button('ph:bold/arrows-clockwise', '@page::density.other' | trans) }}
+                    </div>
+                    {{ key_figure('@page::scale.figure' | trans, '1 284', { sub: '@page::scale.figure_sub' | trans }) }}
+                    <p>{{ ('@page::scale.' ~ name) | trans }}</p>
+                    {{ data_table([
+                        { key: 'name', label: '@page::scale.column.name' | trans },
+                        { key: 'value', label: '@page::scale.column.value' | trans, align: 'right' },
+                    ], [
+                        { name: '--space-4', value: { fat: '1rem', default: '0.75rem', slim: '0.5rem' }[name] },
+                        { name: '--font-size-3', value: { fat: '1rem', default: '0.9375rem', slim: '0.875rem' }[name] },
+                        { name: '--size-1', value: { fat: '2rem', default: '1.75rem', slim: '1.5rem' }[name] },
+                    ]) }}
+                </div>
+            </section>
+        {%- endfor -%}
+    </div>
+
     <h2>{{ '@page::section.density.title' | trans }}</h2>
     <div class="lead">{{ '@page::section.density.description' | trans }}</div>
     <div class="block block--padded block--vertical flow">

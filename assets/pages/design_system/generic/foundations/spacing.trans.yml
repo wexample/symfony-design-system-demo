@@ -13,9 +13,22 @@ en:
     size:
       title: Sizes
       description: "The widths and heights a region is given: a column, a panel, a reading measure. Larger than a spacing step and used for the same reason."
+    scale:
+      title: Densities
+      description: "How much fits on a screen: three densities, each giving the scales above their worth — spacing most, sizes less, type least. A page reads at one (the `density` usage); a region may read at its own (`is-density-fat`, `-default`, `-slim`), whatever the page's — a board packed tight in a roomier page."
     density:
-      title: Density
-      description: "Compactness belongs to a region and not to a widget. A bar declared compact makes what it holds compact too, because the tokens carrying it inherit — no component below is told where it stands."
+      title: Compact controls
+      description: "Apart from the density a page or a region reads at: how tightly a bar packs its controls. It belongs to a region and not to a widget — a bar declared compact makes what it holds compact too, because the tokens carrying it inherit; no component below is told where it stands."
+
+  scale:
+    figure: Requests
+    figure_sub: over the last hour
+    fat: "Room to breathe: a page read from afar, or by a hand rather than a pointer."
+    default: "What a management screen reads at: lists, forms, a record."
+    slim: "As much as fits: a board of many panels, a screen of figures."
+    column:
+      name: Token
+      value: Worth
 
   density:
     roomy: A toolbar at its own density, and the buttons it holds
@@ -168,9 +181,22 @@ fr:
     size:
       title: Tailles
       description: "Les largeurs et hauteurs qu'une région reçoit : une colonne, un panneau, une mesure de lecture. Plus grande qu'une étape d'espacement et utilisée pour la même raison."
+    scale:
+      title: Densités
+      description: "Ce qui tient sur un écran : trois densités, chacune donnant leur valeur aux échelles ci-dessus — les espacements cèdent le plus, les tailles moins, la typographie le moins. Une page se lit à l'une d'elles (l'usage `density`) ; une région peut se lire à la sienne (`is-density-fat`, `-default`, `-slim`), quelle que soit celle de la page — un tableau de bord serré dans une page plus aérée."
     density:
-      title: Densité
-      description: "La compacité appartient à une région et non à un widget. Une barre déclarée compacte rend ce qu'elle contient compact aussi, car les éléments qui la portent héritent — aucun composant en dessous n'est informé de sa position."
+      title: Contrôles compacts
+      description: "À part de la densité à laquelle une page ou une région se lit : à quel point une barre serre ses contrôles. Cela appartient à une région et non à un widget — une barre déclarée compacte rend ce qu'elle contient compact aussi, car les variables qui la portent s'héritent ; aucun composant en dessous n'est informé de sa position."
+  scale:
+    figure: Requêtes
+    figure_sub: sur la dernière heure
+    fat: "De l'air : une page lue de loin, ou à la main plutôt qu'au pointeur."
+    default: "Ce à quoi se lit un écran de gestion : des listes, des formulaires, une fiche."
+    slim: "Autant qu'il en tient : un tableau de bord de nombreux panneaux, un écran de chiffres."
+    column:
+      name: Variable
+      value: Valeur
+
   density:
     roomy: "Une barre d'outils à sa propre densité, et les boutons qu'elle contient"
     compact: "La même barre d'outils déclarée compacte — rien n'a été dit sur les boutons"

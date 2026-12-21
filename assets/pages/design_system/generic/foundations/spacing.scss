@@ -1,5 +1,7 @@
 @use './layout/layout-foundations';
+@use '@wexample/symfony-design-system/css/shapes/block';
 @use '@wexample/symfony-design-system/css/shapes/cluster';
+@use '@wexample/symfony-design-system/css/shapes/grid';
 @use '@wexample/symfony-design-system/css/shapes/toolbar';
 @use '@wexample/symfony-design-system/components/button/button';
 
@@ -30,4 +32,10 @@
 .metric--note {
   font-size: var(--font-size-1);
   color: var(--text-color-muted);
+}
+
+// The densities side by side: each column starts where the others do,
+// whatever room its own density leaves it.
+.spacing-densities {
+  align-items: start;
 }
