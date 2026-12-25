@@ -3,6 +3,7 @@
 namespace Wexample\SymfonyDesignSystemDemo\Security\Voter;
 
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Wexample\SymfonyDesignSystemDemo\Entity\Traits\Manipulator\DemoRoomEntityManipulatorTrait;
 use Wexample\SymfonyHelpers\Voter\AbstractEntityVoter;
 
@@ -18,7 +19,8 @@ class DemoRoomVoter extends AbstractEntityVoter
     protected function voteOnAttribute(
         string $attribute,
         mixed $subject,
-        TokenInterface $token
+        TokenInterface $token,
+        ?Vote $vote = null
     ): bool {
         return $attribute === self::VIEW;
     }
