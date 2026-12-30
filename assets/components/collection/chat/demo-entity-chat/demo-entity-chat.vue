@@ -27,7 +27,38 @@ export default {
     }
   },
 
+  data() {
+    return {
+      answering: { model: 'small', effort: 'medium' }
+    };
+  },
+
   methods: {
+    // As a chat with an agent has them: here nothing answers with them.
+    getStatusItems() {
+      return [
+        { key: 'context', kind: 'gauge', label: 'Context', value: 124000, max: 200000, warnAt: 160000 },
+        {
+          key: 'model',
+          kind: 'choice',
+          label: 'Model',
+          value: this.answering.model,
+          options: [{ value: 'small', label: 'Small' }, { value: 'large', label: 'Large' }]
+        },
+        {
+          key: 'effort',
+          kind: 'choice',
+          label: 'Effort',
+          value: this.answering.effort,
+          options: ['low', 'medium', 'high'].map((value) => ({ value, label: value }))
+        }
+      ];
+    },
+
+    onStatusChange({ key, value }) {
+      this.answering[key] = value;
+    },
+
     getEntityClass() {
       return DemoMessage;
     },
