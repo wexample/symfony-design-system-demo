@@ -7,6 +7,8 @@
     {{ button_menu('ph:bold/caret-up', '@page::menu.options.top_left' | trans, menu_items, { menu_vertical: 'top', menu_align: 'left' }) }}
     {{ button_menu('ph:bold/caret-up', '@page::menu.options.top_right' | trans, menu_items, { menu_vertical: 'top', menu_align: 'right', items_align: 'right' }) }}
     {{ button_menu('ph:bold/list', '@page::menu.primary' | trans, menu_items, { wrapper_class: 'is-assisted' }) }}
+    {{ button_menu(null, '@page::menu.primary' | trans, menu_items, { size: 'compact' }) }}
+    {{ button_menu(null, '@page::menu.options.top_left' | trans, menu_items, { size: 'compact', menu_vertical: 'top' }) }}
 {%- endmacro -%}
 
 {%- block page_body -%}
